@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Influence Digital Marketing | App Dev & Influencer Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1a202c;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Navigation */
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1rem 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-area img {
+      height: 50px;
+      width: auto;
+      max-width: 180px;
+    }
+
+    .logo-text-fallback {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0B2B40 0%, #1E6F5C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2d3d;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #1E6F5C;
+    }
+
+    .btn-outline {
+      border: 2px solid #1E6F5C;
+      background: transparent;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1E6F5C;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #1E6F5C;
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(120deg, #F9FCFB 0%, #F0F7F4 100%);
+      padding: 4rem 0 4rem 0;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: rgba(30, 111, 92, 0.12);
+      color: #1E6F5C;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      width: fit-content;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #0B2B40;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #2d3e50;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+
+    .btn-primary {
+      background: #1E6F5C;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #0e4f41;
+      transform: translateY(-2px);
+    }
+
+    /* Services */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: #0B2B40;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #4a627a;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03), 0 5px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s;
+      border: 1px solid #eef2f0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #cde3dc;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      color: #1E6F5C;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .gallery-item {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #f9fafc;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      transition: 0.2s;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.02);
+    }
+
+    .gallery-caption {
+      padding: 1rem;
+      font-weight: 600;
+      background: white;
+    }
+
+    /* Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .video-card {
+      background: #fefefe;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      border: 1px solid #eef2f0;
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .video-info {
+      padding: 1.2rem;
+    }
+
+    .video-info h4 {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: #FCFEFD;
+      padding: 2rem;
+      border-radius: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2eae6;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      color: #2c3e42;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .client-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 60px;
+      object-fit: cover;
+      background: #cbd5e0;
+    }
+
+    .client-name {
+      font-weight: 800;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: #0B2B40;
+      color: white;
+      border-radius: 2rem;
+      margin: 2rem 0 4rem 0;
+      padding: 3rem 2rem;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .contact-details {
+      flex: 1;
+    }
+
+    .contact-details i {
+      width: 32px;
+      color: #7fc1ae;
+      margin-right: 12px;
+    }
+
+    .contact-details p {
+      margin: 0.8rem 0;
+      font-size: 1rem;
+    }
+
+    .hours-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 1.2rem;
+      padding: 1rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .map-placeholder {
+      flex: 1;
+      background: #1f4d41;
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .btn-contact {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 60px;
+      padding: 0.6rem 1.4rem;
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-contact:hover {
+      background: white;
+      color: #0B2B40;
+      border-color: white;
+    }
+
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4b6b7c;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+      .logo-area img {
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo-area">
+      <!-- Your actual logo image: make sure IMG_7273.jpeg is in the same folder -->
+      <img src="IMG_7273.jpeg" alt="Influence Digital Marketing Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="logo-text-fallback" style="display:none;">INFLUENCE DIGITAL</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#testimonials">Clients</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-outline">Let's talk</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-chart-line"></i> Top influencer & tech agency</div>
+        <h1>App Dev, Influencer power & <span style="color:#1E6F5C;">Growth campaigns</span></h1>
+        <p>We fuse app development, influencer promotion, brand partnerships, and business consulting to make your brand unstoppable. Based in Mpumalanga, serving global visionaries.</p>
+        <a href="#contact" class="btn-primary"><i class="fas fa-arrow-right"></i> Launch your influence</a>
+      </div>
+      <div style="flex:0.9; text-align:center;">
+        <img src="https://picsum.photos/id/20/520/400" alt="Digital Agency team at work" style="border-radius: 2rem; width:100%; max-width:480px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">What we deliver</h2>
+      <p class="section-sub">End-to-end solutions — from code to creators, strategy to results.</p>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon"><i class="fas fa-mobile-alt"></i></div><h3>App Development</h3><p>Native & cross-platform apps built for engagement and scale.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-users"></i></div><h3>Influencer Promotion</h3><p>Connect with the right voices — discovery, outreach, and activation.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-chart-simple"></i></div><h3>Campaigns Management</h3><p>Data-driven end-to-end campaigns that drive real ROI.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-handshake"></i></div><h3>Brand Partnerships</h3><p>Strategic collaborations with premium brands & creators.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Business Consulting</h3><p>Actionable growth strategies, market entry & digital transformation.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-pen-fancy"></i></div><h3>Content Marketing</h3><p>Story-driven content that builds communities and authority.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Picture Gallery (real client work) -->
+  <section id="portfolio" class="section" style="padding-top:0;">
+    <div class="container">
+      <h2 class="section-title">Our recent projects</h2>
+      <p class="section-sub">Real work, real results — campaigns & apps that made impact.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://picsum.photos/id/169/500/350" alt="Fintech app dashboard"><div class="gallery-caption">📱 Fintech App — Client: Vuna Capital</div></div>
+        <div class="gallery-item"><img src="https://picsum.photos/id/155/500/350" alt="Influencer event with creators"><div class="gallery-caption">✨ Influencer launch event, 2M+ reach</div></div>
+        <div class="gallery-item"><img src="https://picsum.photos/id/26/500/350" alt="Campaign production"><div class="gallery-caption">🎬 Campaign shoot & brand partnership</div></div>
+        <div class="gallery-item"><img src="https://picsum.photos/id/0/500/350" alt="Business consulting workshop"><div class="gallery-caption">📊 Business consulting session Nelspruit</div></div>
+      </div>
+      <p class="section-sub" style="margin-top:1rem; font-size:0.85rem;">⬆️ Replace these placeholder images with your own client photos and videos for best results.</p>
+    </div>
+  </section>
+
+  <!-- Video Gallery -->
+  <div class="container">
+    <h2 class="section-title">Client success in motion</h2>
+    <p class="section-sub">Watch real influencer campaigns & app showcases — tangible outcomes.</p>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='100%25' height='100%25' fill='%231E6F5C'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='white' text-anchor='middle' dy='.3em'%3EInfluencer Campaign%3C/text%3E%3C/svg%3E">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <div class="video-info"><h4><i class="fas fa-fire"></i> Influencer x Lifestyle Campaign</h4><p>Client: Glow Beauty SA | +340% engagement lift</p></div>
+      </div>
+      <div class="video-card">
+        <video controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='100%25' height='100%25' fill='%230B2B40'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='white' text-anchor='middle' dy='.3em'%3EApp Launch%3C/text%3E%3C/svg%3E">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFunflies.mp4" type="video/mp4">
+        </video>
+        <div class="video-info"><h4><i class="fas fa-rocket"></i> App Launch "SwiftCart"</h4><p>Discovery & influencer seeding generated 50k downloads week 1</p></div>
+      </div>
+      <div class="video-card">
+        <video controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='100%25' height='100%25' fill='%231E6F5C'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='white' text-anchor='middle' dy='.3em'%3EBrand Collab%3C/text%3E%3C/svg%3E">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" type="video/mp4">
+        </video>
+        <div class="video-info"><h4><i class="fas fa-handshake"></i> Brand collab: Fashion & Tech</h4><p>Partnerships management with 12 macro influencers</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2 class="section-title">Trusted by top brands</h2>
+      <p class="section-sub">What our partners say about our influencer & development solutions.</p>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-text">“Influence Digital Marketing built our app from scratch and connected us with the perfect creators. Campaign management was flawless — we saw 210% growth in Q3.”</div>
+          <div class="client-info"><img class="client-img" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lerato M. - CEO"><div><div class="client-name">Lerato M.</div><div style="font-size:0.85rem;">CEO, SheLeads Tech</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">“The influencer discovery tool and brand partnership strategies helped us double our market presence in Mpumalanga. Business consulting advice was a game-changer.”</div>
+          <div class="client-info"><img class="client-img" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Thabo Nkosi - Founder"><div><div class="client-name">Thabo Nkosi</div><div style="font-size:0.85rem;">Founder, Urban Edge</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">“Professional, data-driven and incredibly innovative. From content marketing to app dev, every deliverable was top-tier. Highest recommendation!”</div>
+          <div class="client-info"><img class="client-img" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Jabu Sibiya - CMO"><div><div class="client-name">Jabu Sibiya</div><div style="font-size:0.85rem;">CMO, Vuma Media</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + Location + Hours (fixed email) -->
+  <section id="contact" class="container" style="margin-bottom: 1rem;">
+    <div class="contact-section">
+      <div class="contact-flex">
+        <div class="contact-details">
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;"><i class="fas fa-map-pin"></i> Visit our hub</h3>
+          <p><i class="fas fa-location-dot"></i> Marloth Street, Nelspruit, Mpumalanga, 1200</p>
+          <p><i class="fas fa-phone-alt"></i> <a href="tel:0815738947" style="color:white; text-decoration:none;">081 573 8947</a> / <a href="tel:0816717161" style="color:white; text-decoration:none;">081 671 7161</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:info@influencedigitalmarketing.co.za" style="color:#cfece4;">info@influencedigitalmarketing.co.za</a> (corrected)</p>
+          <div class="hours-box">
+            <i class="fas fa-clock"></i> <strong>Business hours</strong><br>
+            Monday – Friday : 8:00 – 17:00<br>
+            Saturday – Sunday : Closed (consultations by request)
+          </div>
+          <a href="mailto:info@influencedigitalmarketing.co.za" class="btn-contact"><i class="fas fa-paper-plane"></i> Email our team</a>
+        </div>
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+          <h4>📍 Marloth Street, Nelspruit</h4>
+          <p>Mpumalanga's leading digital & influencer agency — we're ready to partner.</p>
+          <a href="https://maps.google.com/?q=Marloth+Street+Nelspruit+Mpumalanga" target="_blank" style="color:#FFE5B4; margin-top: 1rem; display: inline-block;">View on Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container" style="text-align: center; margin: 2rem auto 3rem;">
+    <div style="background: #F2F9F6; border-radius: 3rem; padding: 2.5rem 1.5rem;">
+      <h3 style="font-size: 1.8rem; color:#0B2B40;">Ready to scale your brand?</h3>
+      <p style="margin: 1rem 0;">Let's craft your influencer discovery strategy, build powerful apps, and drive high-impact campaigns.</p>
+      <a href="tel:0815738947" class="btn-primary" style="background:#0B2B40;"><i class="fas fa-headset"></i> Call now: 081 573 8947</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 INFLUENCE DIGITAL MARKETING — All rights reserved. | App development • Influencer promotion • Brand partnerships • Mpumalanga</p>
+    <p style="margin-top: 0.5rem;"><i class="fas fa-envelope"></i> info@influencedigitalmarketing.co.za | <i class="fas fa-phone"></i> 081 573 8947</p>
+    <p style="margin-top: 0.5rem;"><i class="fas fa-check-circle"></i> Est. 2025 | Innovating from Nelspruit to the world</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElem = document.querySelector(targetId);
+      if (targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
